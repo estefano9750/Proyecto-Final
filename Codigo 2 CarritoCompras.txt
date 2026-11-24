@@ -1,0 +1,262 @@
+
+using System;
+using System.Collections.Generic;
+
+class Producto
+{
+    public int Id;
+    public string Nombre;
+    public double Precio;
+    public int Cantidad;
+
+    public Producto(int id, string nombre, double precio, int cantidad)
+    {
+        Id = id;
+        Nombre = nombre;
+        Precio = precio;
+        Cantidad = cantidad;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Producto> catalogo = new List<Producto>();
+        List<Producto> carrito = new List<Producto>();
+
+        // Catalogo precargado
+        catalogo.Add(new Producto(1, "Laptop", 12000, 0));
+        catalogo.Add(new Producto(2, "Mouse", 250, 0));
+        catalogo.Add(new Producto(3, "Teclado", 500, 0));
+        catalogo.Add(new Producto(4, "Monitor", 3500, 0));
+        catalogo.Add(new Producto(5, "Audifonos", 800, 0));
+        catalogo.Add(new Producto(6, "Celular", 9000, 0));
+
+        int opcion = 0;
+
+        while (opcion != 9)
+        {
+            Console.WriteLine("\n===== CARRITO DE COMPRAS =====");
+            Console.WriteLine("1. Ver catalogo");
+            Console.WriteLine("2. Buscar producto");
+            Console.WriteLine("3. Agregar producto al carrito");
+            Console.WriteLine("4. Ver carrito");
+            Console.WriteLine("5. Modificar cantidad");
+            Console.WriteLine("6. Eliminar producto");
+            Console.WriteLine("7. Vaciar carrito");
+            Console.WriteLine("8. Finalizar compra");
+            Console.WriteLine("9. Salir");
+
+            Console.Write("\nSelecciona una opcion: ");
+
+            if (!int.TryParse(Console.ReadLine(), out opcion))
+            {
+                Console.WriteLine("Opcion no valida.");
+                continue;
+            }
+
+            switch (opcion)
+            {
+                case 1:
+                    // Mostrar catalogo
+                    Console.WriteLine("\n===== CATALOGO =====");
+
+                    foreach (Producto p in catalogo)
+                    {
+                        Console.WriteLine("ID: " + p.Id +
+                            " | " + p.Nombre +
+                            " | Precio: $" + p.Precio);
+                    }
+                    break;
+
+                case 2:
+                    // Buscar producto
+                    Console.Write("\nIngresa ID o nombre: ");
+                    string busqueda = Console.ReadLine();
+
+                    bool encontrado = false;
+
+                    foreach (Producto p in catalogo)
+                    {
+                        if (p.Id.ToString() == busqueda ||
+                            p.Nombre.ToLower().Contains(busqueda.ToLower()))
+                        {
+                            Console.WriteLine("ID: " + p.Id +
+                                " | " + p.Nombre +
+                                " | Precio: $" + p.Precio);
+
+                            encontrado = true;
+                        }
+                    }
+
+                    if (!encontrado)
+                        Console.WriteLine("Producto no encontrado.");
+
+                    break;
+
+                case 3:
+                    // Agregar producto
+                    Console.Write("\nIngresa el ID del producto: ");
+                    int id = int.Parse(Console.ReadLine());
+
+                    Producto producto = catalogo.Find(p => p.Id == id);
+
+                    if (producto != null)
+                    {
+                        Console.Write("Cantidad: ");
+                        int cantidad = int.Parse(Console.ReadLine());
+
+                        if (cantidad > 0)
+                        {
+                            Producto existe = carrito.Find(p => p.Id == id);
+
+                            if (existe != null)
+                            {
+                                existe.Cantidad += cantidad;
+                            }
+                            else
+                            {
+                                carrito.Add(new Producto(
+                                    producto.Id,
+                                    producto.Nombre,
+                                    producto.Precio,
+                                    cantidad));
+                            }
+
+                            Console.WriteLine("Producto agregado al carrito.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Cantidad no valida.");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Producto no encontrado.");
+                    }
+
+                    break;
+
+                case 4:
+                    // Mostrar carrito
+                    double total = 0;
+
+                    Console.WriteLine("\n===== MI CARRITO =====");
+
+                    foreach (Producto p in carrito)
+                    {
+                        double subtotal = p.Precio * p.Cantidad;
+                        total += subtotal;
+
+                        Console.WriteLine(
+                            "ID: " + p.Id +
+                            " | " + p.Nombre +
+                            " | Cantidad: " + p.Cantidad +
+                            " | Precio: $" + p.Precio +
+                            " | Subtotal: $" + subtotal);
+                    }
+
+                    Console.WriteLine("Total a pagar: $" + total);
+
+                    if (carrito.Count == 0)
+                        Console.WriteLine("El carrito esta vacio.");
+
+                    break;
+
+                case 5:
+                    // Modificar cantidad
+                    Console.Write("\nIngresa el ID del producto: ");
+                    int idModificar = int.Parse(Console.ReadLine());
+
+                    Producto modificar = carrito.Find(p => p.Id == idModificar);
+
+                    if (modificar != null)
+                    {
+                        Console.Write("Nueva cantidad: ");
+                        int nuevaCantidad = int.Parse(Console.ReadLine());
+
+                        if (nuevaCantidad > 0)
+                        {
+                            modificar.Cantidad = nuevaCantidad;
+                            Console.WriteLine("Cantidad actualizada.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Cantidad no valida.");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Producto no encontrado en el carrito.");
+                    }
+
+                    break;
+
+                case 6:
+                    // Eliminar producto por ID o nombre
+                    Console.Write("\nIngresa el ID o nombre del producto: ");
+                    string eliminar = Console.ReadLine();
+
+                    Producto borrar = carrito.Find(p =>
+                        p.Id.ToString() == eliminar ||
+                        p.Nombre.Equals(eliminar,
+                        StringComparison.OrdinalIgnoreCase));
+
+                    if (borrar != null)
+                    {
+                        carrito.Remove(borrar);
+                        Console.WriteLine("Producto eliminado.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Producto no encontrado.");
+                    }
+
+                    break;
+
+                case 7:
+                    // Vaciar carrito
+                    carrito.Clear();
+                    Console.WriteLine("\nEl carrito ha sido vaciado.");
+                    break;
+
+                case 8:
+                    // Finalizar compra
+                    double totalCompra = 0;
+                    int totalArticulos = 0;
+
+                    Console.WriteLine("\n===== COMPRA FINALIZADA =====");
+
+                    foreach (Producto p in carrito)
+                    {
+                        double subtotal = p.Precio * p.Cantidad;
+                        totalCompra += subtotal;
+                        totalArticulos += p.Cantidad;
+
+                        Console.WriteLine(
+                            p.Nombre +
+                            " | Cantidad: " + p.Cantidad +
+                            " | Subtotal: $" + subtotal);
+                    }
+
+                    Console.WriteLine("\nTotal de articulos: " + totalArticulos);
+                    Console.WriteLine("Total a pagar: $" + totalCompra);
+
+                    carrito.Clear();
+
+                    Console.WriteLine("\nGracias por tu compra.");
+
+                    break;
+
+                case 9:
+                    Console.WriteLine("\nSaliendo del programa...");
+                    break;
+
+                default:
+                    Console.WriteLine("Opcion no valida.");
+                    break;
+            }
+        }
+    }
+}
