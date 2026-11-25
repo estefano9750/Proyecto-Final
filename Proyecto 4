@@ -1,0 +1,179 @@
+namespace ProyectoDyA;
+
+
+public class Proyecto4
+{
+   
+}
+
+
+public class ProgImp
+{
+    Random rnd = new Random();
+    public Queue<string> Impresora = new Queue<string>();
+    public bool on = true;
+    public int iter = 0;
+    public int Imp1 = 0, Imp2 = 0, Imp3 = 0, Imp4 = 0, Imp5 = 0;
+    public int inpt;
+    public string numImp;
+   
+    public void Programa()
+    {
+        while(on)
+        {
+            iter++;
+            Console.Clear();
+            Console.WriteLine($"Simulación #: {iter}");
+           
+            inpt = Menu(Imp1, Imp2, Imp3, Imp4, Imp5);
+           
+            if (inpt == 0)
+            {
+                on = false;
+                //break;
+            }
+            else if(inpt == 2)
+            {
+                if (Impresora.Count != 0)
+                {
+                    numImp = Impresora.Peek();
+                }
+                else
+                {
+                    numImp = "0";
+                }
+                Console.Clear();
+                Console.WriteLine($"Impresión {numImp}");
+
+
+                switch (numImp)
+                {
+                    case "Imp1":
+                        Imp1--;
+                        break;
+                    case "Imp2":
+                        Imp2--;
+                        break;
+                    case "Imp3":
+                        Imp3--;
+                        break;
+                    case "Imp4":
+                        Imp4--;
+                        break;
+                    case "Imp5":
+                        Imp5--;
+                        break;
+                    default:
+                        Console.WriteLine("No hay copias");
+                        break;
+                }
+               
+                Console.ReadKey();
+                if (Impresora.Count != 0)
+                {
+                    Impresora.Dequeue();
+                }
+            }
+            else
+            {
+                if(Impresora.Count() == 5)
+                {
+                    Console.WriteLine("Impresora llena");
+                }
+                else
+                {
+                    inpt = rnd.Next(1, 101);
+
+
+                    switch (inpt)
+                    {
+                        case int inpt when inpt < 20:
+                            Imp1++;
+                            Impresora.Enqueue("Imp1");
+                            break;
+                        case int inpt when inpt < 40:
+                            Imp2++;
+                            Impresora.Enqueue("Imp2");
+                            break;
+                        case int inpt when inpt < 60:
+                            Imp3++;
+                            Impresora.Enqueue("Imp3");
+                            break;
+                        case int inpt when inpt < 80:
+                            Imp4++;
+                            Impresora.Enqueue("Imp4");
+                            break;
+                        case int inpt when inpt < 100:
+                            Imp5++;
+                            Impresora.Enqueue("Imp5");
+                            break;
+                    }
+                }
+               
+               
+                Console.WriteLine("X");
+            }
+
+
+           
+        }
+    }
+
+
+    public int Menu(int imp1, int imp2,  int imp3,  int imp4, int imp5)
+    {
+        Console.WriteLine("Numero de envios");
+        Console.WriteLine($"Imp1: {imp1}");
+        Console.WriteLine($"Imp2: {imp2}");
+        Console.WriteLine($"Imp3: {imp3}");
+        Console.WriteLine($"Imp4: {imp4}");
+        Console.WriteLine($"Imp5: {imp5}");
+       
+        ImpMenu(Impresora.Count());
+        Console.WriteLine();
+        ImpImp();
+
+
+        Console.WriteLine("\n\n1: Seguir");
+        Console.WriteLine("2: Imprimir\n");
+        Console.WriteLine("0: Salir");
+       
+        return Convert.ToInt32(Console.ReadLine());
+    }
+
+
+    public void ImpMenu(int num)
+    {
+        for (int i = 0; i < num; i++)
+        {
+            Console.Write("0");
+        }
+
+
+        for (int i = num; i < 5; i++)
+        {
+            Console.Write("O");
+        }
+    }
+
+
+    public void ImpImp()
+    {
+        foreach (var Imp in Impresora)
+        {
+            Console.WriteLine(Imp);
+        }
+    }
+}
+
+
+public class Impresora
+{
+    public int prob;
+    public int num;
+    public Impresora(int p)
+    {
+        prob = p;
+    }
+   
+}
