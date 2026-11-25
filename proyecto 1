@@ -1,0 +1,139 @@
+namespace ProyectoDyA;
+
+public class Proyecto1
+{
+    
+}
+
+public class CalcRes
+{
+    public List<int> ListaRes = new List<int>();
+
+    public void Serie()
+    {
+        bool on = true;
+        int inpt = 0;
+        int total = 0;
+
+        while (on)
+        {
+            Console.Clear();
+            Console.WriteLine("Resistencia Serie: ");
+            //Console.Write("Sumar?");
+            Console.WriteLine("1 = Sumar");
+            Console.WriteLine("0 = Salir");
+            Console.Write("> ");
+            inpt = Convert.ToInt32(Console.ReadLine());
+
+            if (inpt == 1)
+            {
+                Console.Write("Valor: ");
+                inpt = Convert.ToInt32(Console.ReadLine());
+                ListaRes.Add(inpt);
+            }
+            else
+            {
+                foreach (var numero in ListaRes)
+                {
+                    total += numero;
+                }
+                on = false;
+            }
+        }
+        Console.WriteLine("Total: " + total);
+    }
+    
+    public void Paralelo()
+    {
+        bool on = true;
+        int inpt = 0;
+        double total = 0;
+        
+        while (on)
+        {
+            Console.Clear();
+            Console.WriteLine("Resistencia Paralelo: ");
+            //Console.Write("Sumar?");
+            Console.WriteLine("1 = Sumar");
+            Console.WriteLine("0 = Salir");
+            Console.Write("> ");
+            inpt = Convert.ToInt32(Console.ReadLine());
+
+            if (inpt == 1)
+            {
+                Console.Write("Valor: ");
+                inpt = Convert.ToInt32(Console.ReadLine());
+                ListaRes.Add(inpt);
+            }
+            else
+            {
+                foreach (var numero in ListaRes)
+                {
+                    total = total + 1.0/numero;
+                }
+                total = 1/total;
+                on = false;
+            }
+        }
+        Console.WriteLine("Total: " + total);
+    }
+    
+    
+    public (string, string, string) CalcColor(int num)
+    {
+        char n1;
+        char n2;
+        char n3;
+        
+        
+        if (num < 10)
+        {
+            n1 = num.ToString()[0];
+            
+            return (Catalogo(n1), "Negro", "Dorado");
+        }
+        else if (num < 100)
+        {
+            n1 = num.ToString()[0];
+            n2 = num.ToString()[1];
+            return (Catalogo(n1), Catalogo(n2), "Negro");
+            
+        }
+        else
+        {
+            n1 = num.ToString()[0];
+            n2 = num.ToString()[1];
+            n3 = (num.ToString().Length - 2).ToString()[0];
+            return (Catalogo(n1), Catalogo(n2), Catalogo(n3));
+        }
+    }
+
+    public string Catalogo(char num)
+    {
+        switch (num)
+        {
+            case '0':
+                return "Negro";
+            case '1':
+                return "Marron";
+            case '2':
+                return "Rojo";
+            case '3':
+                return "Naranja";
+            case '4':
+                return "Amarillo";
+            case '5':
+                return "Verde";
+            case '6':
+                return "Azul";
+            case '7':
+                return "Violeta";
+            case '8':
+                return "Gris";
+            case '9':
+                return "Blanco";
+            default:
+                return "ERROR";
+        }
+    }
+}
