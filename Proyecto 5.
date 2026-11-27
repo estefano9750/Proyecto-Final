@@ -1,3 +1,6 @@
+
+using System;
+
 namespace ProyectoDyA;
 
 public class NodoArchivo
@@ -12,6 +15,8 @@ public class NodoArchivo
     public NodoArchivo(string nom)
     {
         Nombre = nom;
+        Extension = "";
+        Tamaño = 0;
         Tipo = true;
     }
 
@@ -26,6 +31,71 @@ public class NodoArchivo
 
 public class Archivo
 {
+    public NodoArchivo Raiz = null;
+    public bool on = true;
+
+    public void Programa()
+    {
+        while (on)
+        {
+            Console.Clear();
+
+            int opcion = Menu();
+
+            switch (opcion)
+            {
+                case 1:
+                    CrearDirectorio();
+                    break;
+
+                case 2:
+                    InsertarArchivo();
+                    break;
+
+                case 3:
+                    BuscarElemento();
+                    break;
+
+                case 4:
+                    EliminarArchivo();
+                    break;
+
+                case 5:
+                    Console.WriteLine("Inorden:");
+                    Inorden(Raiz);
+                    break;
+
+                case 6:
+                    Console.WriteLine("Preorden:");
+                    Preorden(Raiz);
+                    break;
+
+                case 7:
+                    Console.WriteLine("Postorden:");
+                    Postorden(Raiz);
+                    break;
+
+                case 8:
+                    InformacionElemento();
+                    break;
+
+                case 9:
+                    on = false;
+                    break;
+
+                default:
+                    Console.WriteLine("Opcion incorrecta");
+                    break;
+            }
+
+            if (on)
+            {
+                Console.WriteLine("\nPresione una tecla");
+                Console.ReadKey();
+            }
+        }
+    }
+
     public int Menu()
     {
         Console.WriteLine("Sistema de Archivos\n");
@@ -33,33 +103,271 @@ public class Archivo
         Console.WriteLine("2. Insertar Archivo");
         Console.WriteLine("3. Buscar Elemento");
         Console.WriteLine("4. Eliminar Elemento");
-        Console.WriteLine("5. Recorido Inorden");
-        Console.WriteLine("6. Recorido Preorden");
-        Console.WriteLine("7. Recorido Postorden");
-        Console.WriteLine("8. Información del Elemento");
+        Console.WriteLine("5. Recorrido Inorden");
+        Console.WriteLine("6. Recorrido Preorden");
+        Console.WriteLine("7. Recorrido Postorden");
+        Console.WriteLine("8. Informacion del Elemento");
         Console.WriteLine("9. Salir");
 
         Console.Write("Seleccione una opcion: ");
-        
-        return Convert.ToInt32(Console.ReadLine());
+
+        int opcion;
+        int.TryParse(Console.ReadLine(), out opcion);
+
+        return opcion;
     }
 
     public void CrearDirectorio()
     {
         Console.Write("Nombre del directorio: ");
         string nombre = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(nombre))
+        {
+            Console.WriteLine("Nombre incorrecto");
+            return;
+        }
+
+        NodoArchivo nuevo = new NodoArchivo(nombre);
+
+        Raiz = Insertar(Raiz, nuevo);
     }
 
     public void InsertarArchivo()
     {
-        
+        Console.Write("Nombre del archivo: ");
+        string nombre = Console.ReadLine();
+
+        Console.Write("Extension: ");
+        string extension = Console.ReadLine();
+
+        Console.Write("Tamaño en KB: ");
+        double tamaño;
+
+        if (string.IsNullOrWhiteSpace(nombre) ||
+            string.IsNullOrWhiteSpace(extension) ||
+            !double.TryParse(Console.ReadLine(), out tamaño) ||
+            tamaño < 0)
+        {
+            Console.WriteLine("Datos incorrectos");
+            return;
+        }
+
+        NodoArchivo nuevo = new NodoArchivo(
+            nombre, extension, tamaño);
+
+        Raiz = Insertar(Raiz, nuevo);
     }
+
+    public NodoArchivo Insertar(NodoArchivo nodo,
+                                NodoArchivo nuevo)
+    {
+        if (nodo == null)
+        {
+            Console.WriteLine("Elemento agregado");
+            return nuevo;
+        }
+
+        int comparacion = string.Compare(
+            nuevo.Nombre, nodo.Nombre, true);
+
+        if (comparacion < 0)
+        {
+            nodo.Izquierdo = Insertar(
+                nodo.Izquierdo, nuevo);
+        }
+        else if (comparacion > 0)
+        {
+            nodo.Derecho = Insertar(
+                nodo.Derecho, nuevo);
+        }
+        else
+        {
+            Console.WriteLine("El elemento ya existe");
+        }
+
+        return nodo;
+    }
+
     public void BuscarElemento()
     {
+        Console.Write("Nombre a buscar: ");
+        string nombre = Console.ReadLine();
+
+        NodoArchivo encontrado = Buscar(Raiz, nombre);
+
+        if (encontrado != null)
+        {
+            Console.WriteLine("Elemento encontrado");
+        }
+        else
+        {
+            Console.WriteLine("Elemento no encontrado");
+        }
     }
+
+    public NodoArchivo Buscar(NodoArchivo nodo,
+                              string nombre)
+    {
+        if (nodo == null)
+        {
+            return null;
+        }
+
+        int comparacion = string.Compare(
+            nombre, nodo.Nombre, true);
+
+        if (comparacion == 0)
+        {
+            return nodo;
+        }
+        else if (comparacion < 0)
+        {
+            return Buscar(nodo.Izquierdo, nombre);
+        }
+        else
+        {
+            return Buscar(nodo.Derecho, nombre);
+        }
+    }
+
     public void EliminarArchivo()
     {
-        
+        Console.Write("Nombre a eliminar: ");
+        string nombre = Console.ReadLine();
+
+        if (Buscar(Raiz, nombre) == null)
+        {
+            Console.WriteLine("Elemento no encontrado");
+        }
+        else
+        {
+            Raiz = Eliminar(Raiz, nombre);
+            Console.WriteLine("Elemento eliminado");
+        }
     }
-    
+
+    public NodoArchivo Eliminar(NodoArchivo nodo,
+                                string nombre)
+    {
+        if (nodo == null)
+        {
+            return null;
+        }
+
+        int comparacion = string.Compare(
+            nombre, nodo.Nombre, true);
+
+        if (comparacion < 0)
+        {
+            nodo.Izquierdo = Eliminar(
+                nodo.Izquierdo, nombre);
+        }
+        else if (comparacion > 0)
+        {
+            nodo.Derecho = Eliminar(
+                nodo.Derecho, nombre);
+        }
+        else
+        {
+            if (nodo.Izquierdo == null)
+            {
+                return nodo.Derecho;
+            }
+
+            if (nodo.Derecho == null)
+            {
+                return nodo.Izquierdo;
+            }
+
+            NodoArchivo menor = nodo.Derecho;
+
+            while (menor.Izquierdo != null)
+            {
+                menor = menor.Izquierdo;
+            }
+
+            nodo.Nombre = menor.Nombre;
+            nodo.Extension = menor.Extension;
+            nodo.Tamaño = menor.Tamaño;
+            nodo.Tipo = menor.Tipo;
+
+            nodo.Derecho = Eliminar(
+                nodo.Derecho, menor.Nombre);
+        }
+
+        return nodo;
+    }
+
+    public void Inorden(NodoArchivo nodo)
+    {
+        if (nodo != null)
+        {
+            Inorden(nodo.Izquierdo);
+            MostrarNodo(nodo);
+            Inorden(nodo.Derecho);
+        }
+    }
+
+    public void Preorden(NodoArchivo nodo)
+    {
+        if (nodo != null)
+        {
+            MostrarNodo(nodo);
+            Preorden(nodo.Izquierdo);
+            Preorden(nodo.Derecho);
+        }
+    }
+
+    public void Postorden(NodoArchivo nodo)
+    {
+        if (nodo != null)
+        {
+            Postorden(nodo.Izquierdo);
+            Postorden(nodo.Derecho);
+            MostrarNodo(nodo);
+        }
+    }
+
+    public void MostrarNodo(NodoArchivo nodo)
+    {
+        if (nodo.Tipo == true)
+        {
+            Console.WriteLine(
+                nodo.Nombre + " [Directorio]");
+        }
+        else
+        {
+            Console.WriteLine(
+                nodo.Nombre + "." + nodo.Extension);
+        }
+    }
+
+    public void InformacionElemento()
+    {
+        Console.Write("Nombre del elemento: ");
+        string nombre = Console.ReadLine();
+
+        NodoArchivo nodo = Buscar(Raiz, nombre);
+
+        if (nodo == null)
+        {
+            Console.WriteLine("Elemento no encontrado");
+        }
+        else
+        {
+            Console.WriteLine("Nombre: " + nodo.Nombre);
+
+            if (nodo.Tipo == true)
+            {
+                Console.WriteLine("Tipo: Directorio");
+            }
+            else
+            {
+                Console.WriteLine("Tipo: Archivo");
+                Console.WriteLine("Extension: " + nodo.Extension);
+                Console.WriteLine("Tamaño: " + nodo.Tamaño + " KB");
+            }
+        }
+    }
 }
