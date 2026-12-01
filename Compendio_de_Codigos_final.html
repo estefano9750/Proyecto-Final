@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compendio de Códigos – Mathieu Estefano Ricardo</title>
+<style>
+:root{--bg:#fff;--fg:#1F2A44;--mut:#5A6270;--card:#F4F6F8;--bd:#D0D5DB;--ac:#2E86AB;--nv:#1F2A44;--key:#FFE58F;--keyfg:#1F2A44;--con:#10151F;--cg:#9BE29B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161E;--fg:#E6E9EF;--mut:#9AA3AF;--card:#1B212C;--bd:#2E3644;--nv:#0B0E14;--key:#6B5A12;--keyfg:#FFF3C4}}
+:root[data-theme="dark"]{--bg:#12161E;--fg:#E6E9EF;--mut:#9AA3AF;--card:#1B212C;--bd:#2E3644;--nv:#0B0E14;--key:#6B5A12;--keyfg:#FFF3C4}
+*{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,Segoe UI,Calibri,sans-serif}
+.top{background:var(--nv);color:#fff;padding:14px 20px;border-bottom:4px solid var(--ac)}
+.top h1{margin:0;font-size:22px}.top p{margin:2px 0 0;color:#9FD3E6;font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 90px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;min-width:0}
+h2{margin:0 0 4px;font-size:22px}h3{margin:0 0 8px;font-size:16px;color:var(--ac)}h4{margin:14px 0 6px}.mut{color:var(--mut);margin:0 0 12px}
+.code{background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow-x:auto;padding:8px 0;font:13px/1.5 Consolas,Menlo,monospace}
+.code div{padding:0 12px;white-space:pre}.code .k{background:var(--key);color:var(--keyfg);border-left:4px solid #E0A800;padding-left:8px;font-weight:600}
+.why{background:var(--key);color:var(--keyfg);border-radius:8px;padding:10px 12px;margin-top:12px}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+button,input,select{font:inherit;padding:7px 11px;border-radius:8px;border:1px solid var(--ac);background:var(--bg);color:var(--fg)}
+button{cursor:pointer;background:var(--ac);color:#fff;border:0}button.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.out{background:var(--con);color:var(--cg);font:14px/1.5 Consolas,Menlo,monospace;border-radius:8px;padding:10px 12px;min-height:44px;white-space:pre-wrap}
+.big{font-size:20px;font-weight:700;margin:6px 0}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);display:inline-block}
+.slot{min-width:64px;padding:12px 6px;text-align:center;border:2px dashed var(--bd);border-radius:8px;color:var(--mut)}.slot.f{border:2px solid var(--ac);background:var(--ac);color:#fff}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;font-size:14px}th{background:var(--ac);color:#fff}
+.scroll{overflow-x:auto}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--nv);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));font-size:13px}
+nav button{background:var(--ac)}nav button:disabled{opacity:.4}
+.cover{min-height:55vh;display:flex;flex-direction:column;justify-content:center}.cover h2{font-size:38px}
+</style></head><body>
+<div class="top"><h1>Compendio de Códigos</h1><p>Mathieu Estefano Ricardo · Estructura de Datos · 25 de noviembre de 2026</p></div>
+<main id="m"></main>
+<nav><button id="pv">← Anterior</button><span id="ct"></span><button id="nx">Siguiente →</button></nav>
+<script>
+const $=(c,s)=>c.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const COL={Negro:"#111",Marron:"#7b4a1e",Rojo:"#d33",Naranja:"#f08a24",Amarillo:"#f2d024",Verde:"#2e9e4f",Azul:"#2a64c8",Violeta:"#7a3fb5",Gris:"#888",Blanco:"#fff",Dorado:"#d4af37"};
+
+/* ---------- Simuladores ---------- */
+function sim1(c){
+  const st=sim1.s||(sim1.s={l:[]});
+  const cat="Negro Marron Rojo Naranja Amarillo Verde Azul Violeta Gris Blanco".split(" ");
+  c.innerHTML=`<div class=row><input id=v type=number min=1 placeholder="Valor (Ω)"><button id=a>Agregar</button><button id=s>Serie</button><button id=p>Paralelo</button><button id=x class=g>Vaciar</button></div><p id=l></p><div id=r class=out>Agrega resistencias y elige Serie o Paralelo.</div><h4>Código de colores</h4><div class=row><input id=cv type=number min=1 placeholder="Ej. 470"><button id=cb>Ver colores</button></div><div id=co class=row></div>`;
+  const draw=()=>$(c,"#l").textContent=st.l.length?"Lista: "+st.l.join(" Ω, ")+" Ω":"Lista vacía";draw();
+  $(c,"#a").onclick=()=>{const n=parseInt($(c,"#v").value);if(n>0){st.l.push(n);$(c,"#v").value="";draw()}};
+  $(c,"#s").onclick=()=>{$(c,"#r").textContent=st.l.length?"Serie → Total: "+st.l.reduce((a,b)=>a+b,0)+" Ω":"Lista vacía"};
+  $(c,"#p").onclick=()=>{$(c,"#r").textContent=st.l.length?"Paralelo → Total: "+(1/st.l.reduce((a,n)=>a+1/n,0)).toFixed(2)+" Ω":"Lista vacía"};
+  $(c,"#x").onclick=()=>{st.l=[];draw();$(c,"#r").textContent="Lista vaciada."};
+  $(c,"#cb").onclick=()=>{const n=parseInt($(c,"#cv").value);if(!(n>0))return;const s=String(n);
+    const b=n<10?[cat[s[0]],"Negro","Dorado"]:n<100?[cat[s[0]],cat[s[1]],"Negro"]:[cat[s[0]],cat[s[1]],cat[s.length-2]];
+    $(c,"#co").innerHTML=b.map(x=>`<span class=dot style="background:${COL[x]}"></span> ${x}`).join(" &nbsp; ")};
+}
+function sim2(c){
+  const st=sim2.s||(sim2.s={cart:{},msg:""});
+  const P=[[1,"Laptop",12000],[2,"Mouse",250],[3,"Teclado",500],[4,"Monitor",3500],[5,"Audifonos",800],[6,"Celular",9000]];
+  const draw=()=>{
+    let tot=0,rows="";
+    P.forEach(([id,n,pr])=>{const q=st.cart[id];if(q){tot+=q*pr;rows+=`<tr><td>${n}</td><td>${q}</td><td>$${q*pr}</td><td><button class=g data-m="${id}">−</button> <button class=g data-p="${id}">+</button> <button class=g data-d="${id}">Eliminar</button></td></tr>`}});
+    c.innerHTML=`<h4>Catálogo</h4><div class=row>${P.map(([id,n,pr])=>`<button data-a="${id}">+ ${n} $${pr}</button>`).join("")}</div><h4>Mi carrito</h4>${rows?`<div class=scroll><table><tr><th>Producto</th><th>Cant.</th><th>Subtotal</th><th></th></tr>${rows}</table></div>`:"<p class=mut>El carrito está vacío.</p>"}<div class=big>Total a pagar: $${tot}</div><div class=row><button id=f>Finalizar compra</button><button id=x class=g>Vaciar carrito</button></div><div class=out>${st.msg||"Elige productos del catálogo."}</div>`;
+    c.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const i=b.dataset.a;st.cart[i]=(st.cart[i]||0)+1;st.msg="Producto agregado al carrito.";draw()});
+    c.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{st.cart[b.dataset.p]++;st.msg="Cantidad actualizada.";draw()});
+    c.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const i=b.dataset.m;if(--st.cart[i]<1)delete st.cart[i];st.msg="Cantidad actualizada.";draw()});
+    c.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{delete st.cart[b.dataset.d];st.msg="Producto eliminado.";draw()});
+    $(c,"#x").onclick=()=>{st.cart={};st.msg="El carrito ha sido vaciado.";draw()};
+    $(c,"#f").onclick=()=>{const n=Object.values(st.cart).reduce((a,b)=>a+b,0);st.msg=`COMPRA FINALIZADA\nTotal de artículos: ${n}\nTotal a pagar: $${tot}\nGracias por tu compra.`;st.cart={};draw()};
+  };draw();
+}
+function sim3(c){
+  const st=sim3.s||(sim3.s={a:[],f:[],cur:"",msg:""});
+  const draw=()=>{
+    c.innerHTML=`<div class=row><input id=u placeholder="URL, ej. google.com"><button id=v>Visitar</button><button id=b class=g>Back</button><button id=f class=g>Forward</button></div><div class=big>Página actual: ${esc(st.cur)||"—"}</div><div class=grid><div class=card><h3>Pila “atrás”</h3>${st.a.slice().reverse().map((x,i)=>`<div>${i?"":"▶ "}${esc(x)}</div>`).join("")||"<span class=mut>vacía</span>"}</div><div class=card><h3>Pila “adelante”</h3>${st.f.slice().reverse().map((x,i)=>`<div>${i?"":"▶ "}${esc(x)}</div>`).join("")||"<span class=mut>vacía</span>"}</div></div><div class=out>${esc(st.msg)||"Visita una página y usa Back / Forward."}</div>`;
+    $(c,"#v").onclick=()=>{const n=$(c,"#u").value.trim();if(!n)return;if(st.cur)st.a.push(st.cur);st.cur=n;st.f=[];st.msg="Pagina visitada.";draw()};
+    $(c,"#b").onclick=()=>{if(st.a.length){st.f.push(st.cur);st.cur=st.a.pop();st.msg="Regresando a: "+st.cur}else st.msg="No hay paginas anteriores.";draw()};
+    $(c,"#f").onclick=()=>{if(st.f.length){st.a.push(st.cur);st.cur=st.f.pop();st.msg="Avanzando a: "+st.cur}else st.msg="No hay paginas siguientes.";draw()};
+  };draw();
+}
+function sim4(c){
+  const st=sim4.s||(sim4.s={q:[],n:[0,0,0,0,0],msg:""});
+  const draw=()=>{
+    const slots=[0,1,2,3,4].map(i=>st.q[i]?`<div class="slot f">${st.q[i]}</div>`:`<div class=slot>libre</div>`).join("");
+    c.innerHTML=`<div class=row><button id=s>1: Seguir (llega trabajo)</button><button id=p>2: Imprimir</button><button id=x class=g>Reiniciar</button></div><p class=mut>Frente de la cola → ← final</p><div class=row>${slots}</div><div class=big>${st.n.map((v,i)=>`Imp${i+1}: ${v}`).join(" · ")}</div><div class=out>${esc(st.msg)||"Pulsa Seguir para encolar trabajos al azar."}</div>`;
+    $(c,"#s").onclick=()=>{if(st.q.length==5){st.msg="Impresora llena"}else{const r=1+Math.floor(Math.random()*100),i=r<20?1:r<40?2:r<60?3:r<80?4:r<100?5:0;if(i){st.n[i-1]++;st.q.push("Imp"+i);st.msg="Enqueue → Imp"+i}else st.msg="Número 100: no se encola nada"}draw()};
+    $(c,"#p").onclick=()=>{if(st.q.length){const x=st.q.shift();st.n[+x[3]-1]--;st.msg="Impresión "+x+" (Dequeue)"}else st.msg="Impresión 0\nNo hay copias";draw()};
+    $(c,"#x").onclick=()=>{st.q=[];st.n=[0,0,0,0,0];st.msg="";draw()};
+  };draw();
+}
+function sim5(c){
+  const st=sim5.s||(sim5.s={r:null,msg:"",sel:null});
+  const cmp=(a,b)=>a.localeCompare(b,"es",{sensitivity:"accent"});
+  const search=(n,v)=>!n?null:cmp(v,n.v)===0?n:search(cmp(v,n.v)<0?n.l:n.r,v);
+  const ins=(n,v)=>!n?v:(cmp(v.v,n.v)<0?n.l=ins(n.l,v):cmp(v.v,n.v)>0&&(n.r=ins(n.r,v)),n);
+  const del=(n,v)=>{if(!n)return null;const d=cmp(v,n.v);if(d<0)n.l=del(n.l,v);else if(d>0)n.r=del(n.r,v);else{if(!n.l)return n.r;if(!n.r)return n.l;let m=n.r;while(m.l)m=m.l;n.v=m.v;n.tipo=m.tipo;n.ext=m.ext;n.tam=m.tam;n.r=del(n.r,m.v)}return n};
+  const label=n=>n.tipo?n.v+" [Directorio]":n.v+"."+n.ext;
+  const trav=(n,o,a=[])=>{if(!n)return a;o=="pre"&&a.push(label(n));trav(n.l,o,a);o=="in"&&a.push(label(n));trav(n.r,o,a);o=="post"&&a.push(label(n));return a};
+  const draw=()=>{
+    let k=0,svg="",mx=0;const pos=(n,d)=>{if(!n)return;pos(n.l,d+1);n.x=80+k++*150;n.y=35+d*76;mx=Math.max(mx,n.y);pos(n.r,d+1)};pos(st.r,0);
+    const walk=n=>{if(!n)return;[n.l,n.r].forEach(h=>{if(h){svg+=`<line x1="${n.x}" y1="${n.y}" x2="${h.x}" y2="${h.y}" stroke="var(--mut)" stroke-width="2"/>`;walk(h)}})};walk(st.r);
+    const nodes=n=>n?nodes(n.l)+`<g><title>${esc(label(n))}</title><rect x="${n.x-69}" y="${n.y-22}" width="138" height="44" rx="7" fill="${n.v===st.sel?'#26734d':'var(--ac)'}"/><text x="${n.x}" y="${n.y-2}" text-anchor="middle" fill="#fff" font-size="13">${esc(n.v.length>18?n.v.slice(0,17)+"…":n.v)}</text><text x="${n.x}" y="${n.y+14}" text-anchor="middle" fill="#fff" font-size="10">${esc(n.tipo?"Directorio":n.ext.toUpperCase().slice(0,16)+" · "+n.tam+" KB")}</text></g>`+nodes(n.r):"";
+    c.innerHTML=`<div class=row><input id=v placeholder="Nombre del elemento"><input id=e placeholder="Extensión (pdf)"><input id=t type=number min=0 step=any placeholder="Tamaño (KB)"></div><div class=row><button id=d>Crear directorio</button><button id=a>Insertar archivo</button><button id=b class=g>Buscar</button><button id=f class=g>Información</button><button id=el class=g>Eliminar</button></div><div class=row><button id=i class=g>Inorden</button><button id=pr class=g>Preorden</button><button id=po class=g>Postorden</button><button id=x class=g>Vaciar</button></div><p class=mut>ABB por nombre · Izquierda: anteriores alfabéticamente · Derecha: posteriores</p><div class=scroll><svg width="${Math.max(300,k*150+10)}" height="${Math.max(70,mx+35)}">${svg}${nodes(st.r)}</svg></div><div class=out>${esc(st.msg)||"Crea un directorio o inserta un archivo. Para buscar, eliminar o consultar, escribe su nombre."}</div>`;
+    const name=()=>$(c,"#v").value.trim();
+    const add=tipo=>{const v=name(),ext=$(c,"#e").value.trim(),raw=$(c,"#t").value,tam=Number(raw);st.sel=null;if(!v)st.msg="Escribe un nombre.";else if(!tipo&&(!ext||raw===""||!Number.isFinite(tam)||tam<0))st.msg="Indica una extensión y tamaño válido.";else if(search(st.r,v))st.msg="El elemento ya existe.";else{st.r=ins(st.r,{v,tipo,ext:tipo?"":ext,tam:tipo?0:tam,l:null,r:null});st.sel=v;st.msg="Elemento agregado: "+v}draw()};
+    $(c,"#d").onclick=()=>add(true);$(c,"#a").onclick=()=>add(false);
+    const lookup=info=>{const n=search(st.r,name());st.sel=n?n.v:null;st.msg=n?(info?"Nombre: "+n.v+"\nTipo: "+(n.tipo?"Directorio":"Archivo\nExtensión: "+n.ext+"\nTamaño: "+n.tam+" KB"):"Elemento encontrado: "+label(n)):"Elemento no encontrado.";draw()};
+    $(c,"#b").onclick=()=>lookup(false);$(c,"#f").onclick=()=>lookup(true);
+    $(c,"#el").onclick=()=>{const v=name();st.sel=null;if(search(st.r,v)){st.r=del(st.r,v);st.msg="Elemento eliminado: "+v}else st.msg="Elemento no encontrado.";draw()};
+    [["#i","in","Inorden"],["#pr","pre","Preorden"],["#po","post","Postorden"]].forEach(([s,o,t])=>$(c,s).onclick=()=>{st.sel=null;st.msg=t+": "+(trav(st.r,o).join(", ")||"árbol vacío");draw()});
+    $(c,"#x").onclick=()=>{st.r=null;st.sel=null;st.msg="Árbol vacío.";draw()};
+  };draw();
+}
+
+function sim6(c){
+  const N=["Zacatlan","Chignahuapan","Tetela de Ocampo","Cuetzalan","Tlatlauquitepec","Xicotepec de Juarez","Pahuatlan","Huauchinango","Teziutlan"];
+  const E=[[0,1,16],[0,2,65],[0,5,66],[0,7,45],[0,6,60],[1,2,41],[1,4,109],[2,3,65],[3,4,50],[3,8,73],[4,8,27],[5,7,21],[5,6,32]];
+  const g=N.map(()=>N.map(()=>0));E.forEach(([a,b,k])=>{g[a][b]=k;g[b][a]=k});
+  const opt=d=>N.map((x,i)=>`<option value=${i}${i==d?" selected":""}>${i+1}. ${x}</option>`).join("");
+  c.innerHTML=`<div class=row><label>Origen <select id=o>${opt(0)}</select></label><label>Destino <select id=d>${opt(8)}</select></label><button id=b>Calcular ruta</button></div><div id=r class=out>Elige origen y destino.</div><div id=t class=scroll></div>`;
+  $(c,"#b").onclick=()=>{
+    const o=+$(c,"#o").value,d=+$(c,"#d").value,n=N.length,dist=Array(n).fill(999999),ant=Array(n).fill(-1),vis=Array(n).fill(false),steps=[];dist[o]=0;
+    for(let i=0;i<n;i++){let a=-1;for(let j=0;j<n;j++)if(!vis[j]&&(a==-1||dist[j]<dist[a]))a=j;if(a==-1||dist[a]==999999)break;vis[a]=true;steps.push([N[a],dist[a]]);
+      for(let v=0;v<n;v++)if(g[a][v]>0&&!vis[v]&&dist[a]+g[a][v]<dist[v]){dist[v]=dist[a]+g[a][v];ant[v]=a}}
+    if(dist[d]==999999){$(c,"#r").textContent="No existe una ruta.";return}
+    const ruta=[];for(let x=d;x!=-1;x=ant[x])ruta.push(x);ruta.reverse();
+    $(c,"#r").textContent="Ruta más corta:\n"+ruta.map((x,i)=>N[x]+(i<ruta.length-1?` --(${g[x][ruta[i+1]]} km)--> `:"")).join("")+`\nDistancia total: ${dist[d]} km`;
+    $(c,"#t").innerHTML=`<h4>Orden en que Dijkstra visita los pueblos</h4><table><tr><th>#</th><th>Pueblo visitado</th><th>Distancia desde el origen</th></tr>${steps.map((s,i)=>`<tr><td>${i+1}</td><td>${s[0]}</td><td>${s[1]} km</td></tr>`).join("")}</table>`;
+  };
+}
+
+/* ---------- Contenido ---------- */
+const PR=[
+{t:"Proyecto 1: Calculadora de resistencias",s:"Listas (List<int>) y condicionales",sim:sim1,
+code:`public List<int> ListaRes = new List<int>();
+
+public void Serie() {
+  // pide valores y los agrega a la lista
+  ListaRes.Add(inpt);
+  foreach (var n in ListaRes) total += n;
+}
+
+public void Paralelo() {
+  foreach (var n in ListaRes)
+!    total = total + 1.0 / n;
+!  total = 1 / total;
+}
+
+public (string,string,string) CalcColor(int num)
+  // separa dígitos y los convierte en colores`,
+why:"Fórmula del paralelo: 1/Rt = 1/R1 + 1/R2 + … Primero se suman los inversos y al final se invierte el resultado.",
+b:["Serie: suma todos los valores de la lista.","Paralelo: suma los inversos (1/R) y luego invierte.","CalcColor: toma los dígitos y los traduce a bandas de color.","Catalogo: switch que relaciona dígito y color."]},
+{t:"Proyecto 2: Carrito de compras",s:"Listas de objetos (List<Producto>)",sim:sim2,
+code:`class Producto {
+  public int Id; public string Nombre;
+  public double Precio; public int Cantidad;
+}
+List<Producto> catalogo = new List<Producto>();
+List<Producto> carrito  = new List<Producto>();
+
+Producto p = catalogo.Find(x => x.Id == id);
+!Producto existe = carrito.Find(x => x.Id == id);
+!if (existe != null) existe.Cantidad += cantidad;
+!else carrito.Add(new Producto(p.Id, p.Nombre,
+!                   p.Precio, cantidad));
+
+foreach (Producto p in carrito)
+  total += p.Precio * p.Cantidad;`,
+why:"Si el producto ya está en el carrito solo se suma la cantidad; si no está, se crea una nueva línea. Así no se repiten productos.",
+b:["Catálogo precargado con 6 productos.","Menú de 9 opciones: ver, buscar, agregar, modificar, eliminar, vaciar, finalizar y salir.","Find busca por ID dentro de la lista.","El total es la suma de precio × cantidad."]},
+{t:"Proyecto 3: Navegador web",s:"Pilas (Stack<string>)",sim:sim3,
+code:`Stack<string> atras = new Stack<string>();
+Stack<string> adelante = new Stack<string>();
+string actual = "";
+
+// Visitar página
+if (actual != "") atras.Push(actual);
+actual = nueva;
+adelante.Clear();
+
+// Back
+!adelante.Push(actual);
+!actual = atras.Pop();
+
+// Forward
+!atras.Push(actual);
+!actual = adelante.Pop();`,
+why:"Back y Forward solo mueven la página actual de una pila a la otra. Como una pila es LIFO, la última página visitada es la primera en volver.",
+b:["Dos pilas: historial hacia atrás y hacia adelante.","Visitar guarda la actual en “atrás” y limpia “adelante”.","Push agrega arriba; Pop saca el de arriba.","Si la pila está vacía, no se puede mover."]},
+{t:"Proyecto 4: Simulador de impresora",s:"Colas (Queue<string>)",sim:sim4,
+code:`public Queue<string> Impresora = new Queue<string>();
+
+// Seguir: llega un trabajo aleatorio
+!if (Impresora.Count == 5)
+  Console.WriteLine("Impresora llena");
+else {
+  inpt = rnd.Next(1, 101);
+  if (inpt < 20) { Imp1++;
+!    Impresora.Enqueue("Imp1"); }
+  // ... igual para Imp2 a Imp5
+}
+
+// Imprimir: sale el primero de la cola
+numImp = Impresora.Peek();
+!Impresora.Dequeue();`,
+why:"Enqueue mete el trabajo al final y Dequeue saca el primero: es una cola FIFO. Con 5 trabajos la cola se llena y rechaza más.",
+b:["Cola FIFO con capacidad máxima de 5.","Seguir genera un número al azar y encola Imp1 a Imp5.","Peek ve el primero; Dequeue lo saca.","El menú muestra 0 = ocupado y O = libre."]},
+{t:"Proyecto 5: Sistema de archivos",s:"Árbol binario de búsqueda (NodoArchivo)",sim:sim5,
+code:`public class NodoArchivo {
+  public string Nombre, Extension;
+  public double Tamaño;
+!  public bool Tipo; // true = directorio
+!  public NodoArchivo Derecho, Izquierdo;
+  public NodoArchivo(string nom) {
+    Nombre = nom; Tipo = true; }
+  public NodoArchivo(string nom, string ext,
+                     double tam) { ... }
+}
+
+// Clase Archivo: inserción en el ABB
+!public NodoArchivo Raiz = null;
+public NodoArchivo Insertar(NodoArchivo nodo,
+                             NodoArchivo nuevo) {
+  if (nodo == null) return nuevo;
+!  int comparacion = string.Compare(
+!    nuevo.Nombre, nodo.Nombre, true);
+  if (comparacion < 0)
+    nodo.Izquierdo = Insertar(nodo.Izquierdo, nuevo);
+  else if (comparacion > 0)
+    nodo.Derecho = Insertar(nodo.Derecho, nuevo);
+  return nodo;
+}`,
+why:"Izquierdo y Derecho conectan los nodos; Tipo distingue archivos y directorios. String.Compare ordena por nombre y la recursividad permite encontrar la posición de inserción.",
+b:["Cada nodo representa un archivo o directorio; la raíz empieza en null.","Los nombres anteriores alfabéticamente van a la izquierda y los posteriores a la derecha; no se admiten nombres duplicados.","El menú de la versión completada contempla crear, insertar, buscar, eliminar, consultar información, tres recorridos y salir.","Al eliminar se consideran los casos de cero, uno o dos hijos.","La demo reproduce estas operaciones en memoria; no modifica archivos reales."]},
+{t:"Proyecto 6: Ruta Mágica de Puebla",s:"Grafos y algoritmo de Dijkstra",sim:sim6,
+code:`int[,] grafo = new int[n, n];
+// carreteras: {origen, destino, km}
+grafo[a, b] = km;  grafo[b, a] = km;
+
+distancia[origen] = 0;
+for (int i = 0; i < n; i++) {
+  // elegir el no visitado más cercano
+  visitado[actual] = true;
+  for (int v = 0; v < n; v++)
+    if (grafo[actual, v] > 0 && !visitado[v] &&
+!        distancia[actual] + grafo[actual, v]
+!          < distancia[v]) {
+!      distancia[v] = distancia[actual]
+!                     + grafo[actual, v];
+!      anterior[v] = actual;
+    }
+}`,
+why:"Si llegar a un vecino pasando por el pueblo actual es más corto que lo que ya se conocía, se actualiza la distancia y se guarda de dónde se vino (anterior).",
+b:["9 pueblos mágicos son los nodos; las carreteras, aristas con km.","Matriz de adyacencia: guarda la distancia en ambos sentidos.","Dijkstra visita siempre el pueblo no visitado más cercano.","El arreglo anterior permite reconstruir la ruta."]}
+];
+
+const S=[];
+S.push(c=>c.innerHTML=`<div class=cover><h2>Compendio de Códigos</h2><p class=mut>Estructuras de datos y algoritmos en C#</p><p><b>Mathieu Estefano Ricardo</b><br>Estructura de Datos<br>25 de noviembre de 2026</p><h3>Contenido</h3><ol>${PR.map(p=>`<li>${p.t.split(": ")[1]} <span class=mut>(${p.s})</span></li>`).join("")}</ol><p class=mut>Cada proyecto tiene 2 pantallas: código con su parte clave, y simulador interactivo.</p></div>`);
+S.push(c=>c.innerHTML=`<h2>Interfaz gráfica</h2><p class=mut>Cómo se hizo</p><div class=card><ul><li>Las interfaces gráficas de los programas se las pedimos a ChatGPT.</li><li>Prompt usado: “Crea una interfaz gráfica en C# (Windows Forms) para este código, con los mismos botones y funciones que el menú de consola.”</li><li>La lógica (listas, pilas, colas, árboles, grafos) es la del código base; ChatGPT solo agrega la ventana.</li><li>Los simuladores de esta página muestran cómo se comportaría cada interfaz.</li></ul></div>`);
+S.push(c=>c.innerHTML=`<h2>Tipos de cola de impresión</h2><p class=mut>Conceptos relacionados</p><div class=scroll><table><tr><th>Tipo</th><th>Cómo funciona</th><th>Ventaja / Desventaja</th></tr><tr><td>FIFO</td><td>El primero en llegar es el primero en imprimirse</td><td>Simple y justo / un trabajo largo retrasa a los demás</td></tr><tr><td>Con prioridad</td><td>Se imprime primero el más urgente</td><td>Atiende lo importante / puede dejar esperando a los de baja prioridad</td></tr><tr><td>Circular</td><td>Buffer fijo que reutiliza espacios</td><td>Memoria acotada / se llena si llegan muchos trabajos</td></tr><tr><td>Spooler</td><td>Guarda los trabajos en disco y los envía a la impresora</td><td>Libera al programa / consume disco</td></tr><tr><td>En red</td><td>Varios equipos comparten una cola en un servidor</td><td>Recurso compartido / depende de la red</td></tr></table></div>`);
+S.push(c=>c.innerHTML=`<h2>Estructuras de datos y métodos utilizados</h2><p class=mut>Conceptos principales de los seis proyectos</p><div class=scroll><table><tr><th>Proyecto</th><th>Estructura de datos</th><th>Métodos y conceptos principales</th></tr><tr><td>1. Calculadora de resistencias</td><td>Lista (List&lt;int&gt;)</td><td><b>Add:</b> agrega valores. <b>foreach:</b> recorre la lista para calcular resistencias.</td></tr><tr><td>2. Carrito de compras</td><td>Lista de objetos (List&lt;Producto&gt;)</td><td><b>Add:</b> agrega productos. <b>Find:</b> busca por ID. Modificación y eliminación de productos.</td></tr><tr><td>3. Navegador web</td><td>Pila (Stack) · LIFO</td><td><b>Push:</b> agrega arriba. <b>Pop:</b> retira el último. <b>Clear:</b> vacía la pila.</td></tr><tr><td>4. Simulador de impresora</td><td>Cola (Queue) · FIFO</td><td><b>Enqueue:</b> agrega al final. <b>Dequeue:</b> retira el primero. <b>Peek:</b> lo consulta. <b>Count:</b> cantidad de trabajos.</td></tr><tr><td>5. Sistema de archivos</td><td>Árbol binario de búsqueda (ABB)</td><td>Nodos con datos y referencias a sus hijos. Inserción, búsqueda, eliminación y recorridos; <b>String.Compare</b> compara nombres.</td></tr><tr><td>6. Ruta Mágica de Puebla</td><td>Grafo ponderado</td><td>Matriz de adyacencia y algoritmo de <b>Dijkstra:</b> calcula la ruta de menor distancia.</td></tr></table></div>`);
+PR.forEach(p=>{
+  S.push(c=>{
+    c.innerHTML=`<h2>${p.t}</h2><p class=mut>${p.s} · Código y explicación</p><div class=grid><div><div class=code></div></div><div><h3>Explicación</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class=why><b>Parte más importante (resaltada en amarillo):</b><br>${p.why}</div></div></div>`;
+    const box=$(c,".code");p.code.split("\n").forEach(l=>{const d=document.createElement("div"),k=l[0]=="!";if(k){d.className="k";l=l.slice(1)}d.textContent=l||" ";box.appendChild(d)});
+  });
+  S.push(c=>{c.innerHTML=`<h2>${p.t}</h2><p class=mut>${p.s} · Demostración interactiva</p><div class=card id=sm></div>`;p.sim($(c,"#sm"))});
+});
+S.push(c=>c.innerHTML=`<h2>Conclusiones</h2><div class=card><ul><li>Cada estructura resuelve un problema distinto: listas, pilas, colas, árboles y grafos.</li><li>Elegir bien la estructura simplifica el código.</li><li>ChatGPT nos ayudó con las interfaces gráficas.</li><li>¿Preguntas? Gracias.</li></ul></div>`);
+
+let i=0;
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S[i](document.getElementById("m"));document.getElementById("ct").textContent=(i+1)+" / "+S.length;document.getElementById("pv").disabled=i==0;document.getElementById("nx").disabled=i==S.length-1;scrollTo(0,0)}
+document.getElementById("pv").onclick=()=>go(i-1);document.getElementById("nx").onclick=()=>go(i+1);
+addEventListener("keydown",e=>{if(["INPUT","SELECT"].includes(e.target.tagName))return;if(e.key=="ArrowRight")go(i+1);if(e.key=="ArrowLeft")go(i-1)});
+go(0);
+</script></body></html>
