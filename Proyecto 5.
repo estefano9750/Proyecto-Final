@@ -1,4 +1,3 @@
-
 using System;
 
 namespace ProyectoDyA;
@@ -236,15 +235,30 @@ public class Archivo
         Console.Write("Nombre a eliminar: ");
         string nombre = Console.ReadLine();
 
-        if (Buscar(Raiz, nombre) == null)
+        NodoArchivo encontrado = Buscar(Raiz, nombre);
+
+        if (encontrado == null)
         {
             Console.WriteLine("Elemento no encontrado");
+            return;
         }
-        else
+
+        // Un directorio puede tener maximo un hijo
+        // para poder ser eliminado.
+
+        if (encontrado.Tipo == true &&
+            encontrado.Izquierdo != null &&
+            encontrado.Derecho != null)
         {
-            Raiz = Eliminar(Raiz, nombre);
-            Console.WriteLine("Elemento eliminado");
+            Console.WriteLine(
+                "No se puede eliminar un directorio con dos hijos");
+
+            return;
         }
+
+        Raiz = Eliminar(Raiz, nombre);
+
+        Console.WriteLine("Elemento eliminado");
     }
 
     public NodoArchivo Eliminar(NodoArchivo nodo,
@@ -270,15 +284,23 @@ public class Archivo
         }
         else
         {
+            // Caso 1: Sin hijo izquierdo.
+            // Tambien contempla los nodos sin hijos.
+
             if (nodo.Izquierdo == null)
             {
                 return nodo.Derecho;
             }
 
+            // Caso 2: Solo tiene hijo izquierdo.
+
             if (nodo.Derecho == null)
             {
                 return nodo.Izquierdo;
             }
+
+            // Caso 3: Tiene dos hijos.
+            // Solo permitido para archivos desde el menu.
 
             NodoArchivo menor = nodo.Derecho;
 
